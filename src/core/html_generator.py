@@ -62,3 +62,4 @@ def get_all_files(model: QuestModel) -> dict[str, str]:
         result[fname] = generate_html(page, model)
     return result
 
+

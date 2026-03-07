@@ -369,3 +369,4 @@ class TabDialogs(QWidget):
     def save_to_model(self):
         self._save_current_page(silent=True)
 
+

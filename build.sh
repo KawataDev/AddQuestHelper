@@ -29,3 +29,4 @@ pyinstaller \
 echo ""
 echo "Done! dist/L2QuestAdder"
 
+

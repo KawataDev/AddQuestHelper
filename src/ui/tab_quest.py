@@ -124,3 +124,4 @@ class TabQuest(QWidget):
         self.model.min_level = self.spin_level.value()
         self.model.auto_complete_on_kill = self.chk_auto.isChecked()
 
+

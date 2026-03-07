@@ -191,3 +191,4 @@ class TabGenerate(QWidget):
     def save_to_model(self):
         pass  # нет данных для сохранения
 
+

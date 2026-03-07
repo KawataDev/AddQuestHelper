@@ -14,16 +14,6 @@
 - Тёмная тема интерфейса
 - Подробный FAQ с инструкциями по деплою
 
-## Быстрый запуск (из исходного кода)
-
-```bash
-git clone https://github.com/YOUR_USERNAME/L2QuestAdder.git
-cd L2QuestAdder
-
-pip install -r requirements.txt
-python src/main.py
-```
-
 ## Сборка .exe (Windows)
 
 ```bat
@@ -68,23 +58,15 @@ L2QuestAdder/
 1. Скопируй `scripts/quests/_XXXX_QuestName.java` → `data/scripts/quests/`
 2. Скопируй `html/en/quests/_XXXX_QuestName/` → `data/html/en/quests/`
 3. Скопируй `html/ru/quests/_XXXX_QuestName/` → `data/html/ru/quests/`
-4. Перекомпилируй сервер (`COMPILE.bat`)
 
 ### Для отображения в UI клиента
 
 - **NPCString.dat** — прописать строки с ID `questId * 100 + state`
 - **QuestName.dat** — прописать ID и название квеста
 
-## GitHub Actions
-
-При создании тега автоматически собирается `.exe` и публикуется в Releases:
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
 
 ## Лицензия
 
 MIT License
+
 

@@ -358,3 +358,4 @@ class TabTasks(QWidget):
             except (ValueError, AttributeError):
                 pass
 
+

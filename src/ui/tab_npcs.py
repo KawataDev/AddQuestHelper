@@ -187,3 +187,4 @@ class TabNpcs(QWidget):
             except (ValueError, AttributeError):
                 pass
 
+

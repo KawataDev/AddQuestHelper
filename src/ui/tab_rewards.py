@@ -181,3 +181,4 @@ class TabRewards(QWidget):
             except (ValueError, AttributeError):
                 pass
 
+

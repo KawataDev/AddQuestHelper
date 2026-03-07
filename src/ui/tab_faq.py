@@ -175,3 +175,4 @@ class TabFaq(QWidget):
         browser.setHtml(FAQ_HTML)
         root.addWidget(browser)
 
+
