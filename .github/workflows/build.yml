@@ -1,0 +1,55 @@
+name: Build L2QuestAdder
+
+on:
+  push:
+    tags:
+      - "v*"          # Запускается при создании тега: git tag v1.0.0 && git push --tags
+  workflow_dispatch:  # Ручной запуск из GitHub Actions
+
+jobs:
+  build-windows:
+    name: Build Windows .exe
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create icon
+        run: python src/assets/create_icon.py
+
+      - name: Build with PyInstaller
+        run: |
+          pyinstaller `
+            --name "L2QuestAdder" `
+            --icon "src/assets/icon.ico" `
+            --onefile `
+            --windowed `
+            --add-data "src/assets/icon.ico;assets" `
+            --paths "src" `
+            src/main.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: L2QuestAdder-Windows
+          path: dist/L2QuestAdder.exe
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: dist/L2QuestAdder.exe
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
