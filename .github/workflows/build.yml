@@ -3,8 +3,11 @@ name: Build L2QuestAdder
 on:
   push:
     tags:
-      - "v*"          # Запускается при создании тега: git tag v1.0.0 && git push --tags
-  workflow_dispatch:  # Ручной запуск из GitHub Actions
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # нужно для создания Release
 
 jobs:
   build-windows:
@@ -48,9 +51,13 @@ jobs:
         uses: softprops/action-gh-release@v1
         with:
           files: dist/L2QuestAdder.exe
+          name: "L2 Quest Adder ${{ github.ref_name }}"
+          body: |
+            ## L2 Quest Adder ${{ github.ref_name }}
+            
+            Инструмент для создания квестов для L2-серверов (L2Shrine/L2Pride).
+            
+            ### Установка
+            Скачай `L2QuestAdder.exe` и запусти — установка не нужна.
           draft: false
           prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-
